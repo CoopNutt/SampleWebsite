@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BlueLine Plumbing — Trusted Plumbers, 24/7 Service</title>
+<meta name="description" content="BlueLine Plumbing offers fast, reliable plumbing services for homes and businesses. Licensed, insured, and available 24/7." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b2545;
+    --navy-2: #13315c;
+    --blue: #1d75e8;
+    --blue-dark: #155cb8;
+    --accent: #ffb703;
+    --bg: #ffffff;
+    --soft: #f4f7fb;
+    --text: #1a2238;
+    --muted: #5b6478;
+    --border: #e3e8f0;
+    --radius: 12px;
+    --shadow: 0 10px 30px rgba(11, 37, 69, 0.08);
+    --max: 1180px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { color: var(--blue-dark); }
+  img { max-width: 100%; display: block; }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ===== Top bar ===== */
+  .topbar {
+    background: var(--navy);
+    color: #cfe0ff;
+    font-size: 14px;
+    padding: 8px 0;
+  }
+  .topbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar a { color: #fff; }
+  .topbar .pill {
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: .3px;
+  }
+
+  /* ===== Header ===== */
+  header.site {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .logo .mark {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  .nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .nav ul a {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .nav ul a:hover { color: var(--blue); }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--blue);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background .2s ease, transform .2s ease;
+  }
+  .nav-cta:hover { background: var(--blue-dark); color: #fff; transform: translateY(-1px); }
+
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    width: 40px; height: 40px;
+    cursor: pointer;
+  }
+  .burger span {
+    display: block;
+    width: 22px; height: 2px;
+    background: var(--text);
+    margin: 5px auto;
+    transition: .3s;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    background:
+      radial-gradient(900px 500px at 80% -10%, rgba(29,117,232,0.18), transparent 60%),
+      radial-gradient(700px 400px at -10% 110%, rgba(255,183,3,0.18), transparent 60%),
+      linear-gradient(180deg, #f7fafe 0%, #ffffff 100%);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 56px;
+    padding: 80px 0 90px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e9f1fe;
+    color: var(--blue-dark);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+  .eyebrow .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #1bbf6a;
+    box-shadow: 0 0 0 4px rgba(27,191,106,0.18);
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+    color: var(--navy);
+    font-weight: 800;
+  }
+  h1 span.accent { color: var(--blue); }
+  .hero p.lead {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 540px;
+    margin: 0 0 28px;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 0;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary {
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(29,117,232,0.32);
+  }
+  .btn-primary:hover { background: var(--blue-dark); color: #fff; transform: translateY(-2px); }
+  .btn-secondary {
+    background: #fff;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+  .trust {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .trust .item { display: inline-flex; align-items: center; gap: 8px; }
+  .trust svg { color: #1bbf6a; flex-shrink: 0; }
+
+  .hero-card {
+    position: relative;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    border: 1px solid var(--border);
+  }
+  .hero-card h3 { margin: 0 0 6px; color: var(--navy); }
+  .hero-card .price {
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--blue);
+    margin: 8px 0 4px;
+  }
+  .hero-card .price small { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .hero-card ul {
+    list-style: none;
+    padding: 0; margin: 16px 0 20px;
+  }
+  .hero-card li {
+    padding: 8px 0;
+    border-top: 1px dashed var(--border);
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px;
+  }
+  .hero-card li:first-child { border-top: 0; }
+  .hero-card li svg { color: var(--blue); flex-shrink: 0; }
+  .badge-corner {
+    position: absolute;
+    top: -14px; right: -14px;
+    background: var(--accent);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    transform: rotate(4deg);
+  }
+
+  /* ===== Sections ===== */
+  section { padding: 90px 0; }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+  .section-head .eyebrow { margin-bottom: 14px; }
+  .section-head h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.15;
+    color: var(--navy);
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .section-head p {
+    color: var(--muted);
+    font-size: 17px;
+    margin: 0;
+  }
+
+  /* ===== Services ===== */
+  .services .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .service {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .service:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: #d4dffb;
+  }
+  .service .icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e9f1fe, #cfe0ff);
+    color: var(--blue-dark);
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+  }
+  .service h3 { margin: 0 0 8px; color: var(--navy); font-size: 18px; }
+  .service p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ===== Why us ===== */
+  .why { background: var(--soft); }
+  .why .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat .label { color: var(--muted); font-size: 14px; }
+
+  /* ===== How it works ===== */
+  .steps .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .step {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    position: relative;
+  }
+  .step .step-num {
+    position: absolute;
+    top: -18px; left: 24px;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700;
+  }
+  .step h3 { margin: 8px 0 6px; color: var(--navy); font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ===== Testimonials ===== */
+  .testimonials { background: var(--soft); }
+  .testimonials .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .quote {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .stars { color: var(--accent); margin-bottom: 12px; letter-spacing: 2px; }
+  .quote p { margin: 0 0 18px; color: var(--text); font-size: 15px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--navy));
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .who .name { font-weight: 600; color: var(--navy); font-size: 14px; }
+  .who .meta { color: var(--muted); font-size: 13px; }
+
+  /* ===== CTA banner ===== */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-dark) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .cta-banner h2 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    letter-spacing: -0.01em;
+  }
+  .cta-banner p { margin: 0; opacity: .9; }
+  .cta-banner .btn-primary {
+    background: var(--accent);
+    color: var(--navy);
+    box-shadow: 0 8px 20px rgba(255,183,3,0.35);
+  }
+  .cta-banner .btn-primary:hover { background: #f5a800; transform: translateY(-2px); }
+
+  /* ===== Contact ===== */
+  .contact .wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact h3 { color: var(--navy); margin: 0 0 16px; }
+  .contact .info-row {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact .info-row:last-child { border-bottom: 0; }
+  .contact .info-row .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: #e9f1fe;
+    color: var(--blue-dark);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .contact .info-row .label { color: var(--muted); font-size: 13px; }
+  .contact .info-row .value { color: var(--navy); font-weight: 600; }
+  form {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+  }
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 4px rgba(29,117,232,0.12);
+  }
+  .field textarea { min-height: 110px; resize: vertical; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  form .btn { width: 100%; justify-content: center; }
+
+  /* ===== Footer ===== */
+  footer.site {
+    background: var(--navy);
+    color: #cfe0ff;
+    padding: 60px 0 24px;
+  }
+  footer.site .grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 36px;
+    margin-bottom: 40px;
+  }
+  footer.site h4 {
+    color: #fff;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin: 0 0 16px;
+  }
+  footer.site ul { list-style: none; padding: 0; margin: 0; }
+  footer.site li { margin-bottom: 8px; }
+  footer.site a { color: #cfe0ff; font-size: 14px; }
+  footer.site a:hover { color: #fff; }
+  footer.site .about p { color: #9bb3d8; font-size: 14px; max-width: 320px; }
+  .legal {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    display: flex; justify-content: space-between; flex-wrap: wrap;
+    gap: 12px;
+    color: #9bb3d8;
+    font-size: 13px;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .hero-grid { grid-template-columns: 1fr; padding: 56px 0 64px; }
+    .services .grid,
+    .steps .grid,
+    .testimonials .grid { grid-template-columns: 1fr 1fr; }
+    .why .grid { grid-template-columns: 1fr 1fr; }
+    .contact .wrap { grid-template-columns: 1fr; }
+    footer.site .grid { grid-template-columns: 1fr 1fr; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 640px) {
+    .nav ul { display: none; }
+    .burger { display: block; }
+    .nav-cta { display: none; }
+    .services .grid,
+    .steps .grid,
+    .testimonials .grid,
+    .why .grid,
+    footer.site .grid { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; }
+    .cta-banner { padding: 32px; }
+    .topbar .container { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="container">
+    <div><span class="pill">24/7</span> &nbsp;Emergency service available — no overtime fees</div>
+    <div>
+      <a href="tel:+15551234567">Call (555) 123-4567</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:hello@blueline.example">hello@blueline.example</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="site">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/></svg>
+      </span>
+      BlueLine Plumbing
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why us</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="nav-cta">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.79 19.79 0 0 1 2 4.09 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.29 1L7 10.5a16 16 0 0 0 6.5 6.5l1.75-1.75a1 1 0 0 1 1-.29l4 1a1 1 0 0 1 .75 1z"/></svg>
+      Book Now
+    </a>
+    <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> Available now in your area</span>
+      <h1>Fast, honest plumbing — <span class="accent">done right the first time.</span></h1>
+      <p class="lead">From leaky faucets to full repipes, our licensed plumbers show up on time, fix the problem, and leave your home cleaner than we found it.</p>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn btn-primary">
+          Get a free quote
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:+15551234567" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.79 19.79 0 0 1 2 4.09 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.29 1L7 10.5a16 16 0 0 0 6.5 6.5l1.75-1.75a1 1 0 0 1 1-.29l4 1a1 1 0 0 1 .75 1z"/></svg>
+          (555) 123-4567
+        </a>
+      </div>
+
+      <div class="trust">
+        <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Licensed &amp; insured</div>
+        <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Upfront pricing</div>
+        <div class="item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 100% satisfaction guarantee</div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <span class="badge-corner">Save $40</span>
+      <h3>New customer special</h3>
+      <p style="margin:0;color:var(--muted);font-size:14px;">Mention this offer when you book.</p>
+      <div class="price">$40 off <small>any service over $200</small></div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Free in-home estimate</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Same-day appointments</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 1-year workmanship warranty</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Claim my discount</a>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our services</span>
+      <h2>Everything from a dripping tap to a full repipe.</h2>
+      <p>We handle residential and light-commercial plumbing across the metro area. If it carries water, gas, or waste — we fix it.</p>
+    </div>
+    <div class="grid">
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/></svg>
+        </div>
+        <h3>Leak detection &amp; repair</h3>
+        <p>Hidden leaks found fast with non-invasive tools. Fixed before they damage your floors or walls.</p>
+      </div>
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 6h14M7 18h10"/></svg>
+        </div>
+        <h3>Drain &amp; sewer cleaning</h3>
+        <p>Hydro-jetting and camera inspection for clogs, slow drains, and recurring sewer backups.</p>
+      </div>
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg>
+        </div>
+        <h3>Water heaters</h3>
+        <p>Tank and tankless installation, repair, and flush services. Most brands serviced same-day.</p>
+      </div>
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>Repiping &amp; remodels</h3>
+        <p>Full or partial repipes in copper or PEX, plus rough-in for kitchen and bath renovations.</p>
+      </div>
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h3>24/7 emergency</h3>
+        <p>Burst pipe at midnight? We answer the phone live and dispatch within the hour.</p>
+      </div>
+      <div class="service">
+        <div class="icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        </div>
+        <h3>Fixtures &amp; faucets</h3>
+        <p>Toilets, sinks, garbage disposals, and showers — install, replace, or upgrade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why us -->
+<section id="why" class="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why BlueLine</span>
+      <h2>Trusted by thousands of neighbors.</h2>
+      <p>We&rsquo;ve built our reputation one job at a time — and we don&rsquo;t consider it done until you do.</p>
+    </div>
+    <div class="grid">
+      <div class="stat"><div class="num">12k+</div><div class="label">Jobs completed</div></div>
+      <div class="stat"><div class="num">4.9★</div><div class="label">Avg. Google rating</div></div>
+      <div class="stat"><div class="num">15</div><div class="label">Years in business</div></div>
+      <div class="stat"><div class="num">60 min</div><div class="label">Avg. response time</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="how" class="steps">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Booking us is the easy part.</h2>
+      <p>No phone tag, no surprise pricing, no mess left behind.</p>
+    </div>
+    <div class="grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Tell us what&rsquo;s wrong</h3>
+        <p>Call or fill out the form. We&rsquo;ll ask a few quick questions and book a slot that works for you.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Get a flat-rate quote</h3>
+        <p>Our plumber inspects the issue and quotes the full price up front — before any work begins.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Sit back, we fix it</h3>
+        <p>We finish the job the same day when possible, clean up after ourselves, and back the work for a year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="reviews" class="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What our customers say.</h2>
+    </div>
+    <div class="grid">
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>&ldquo;Showed up an hour after I called on a Sunday night. Fixed our burst pipe and even mopped up the basement. Pricing was exactly what was quoted.&rdquo;</p>
+        <div class="who">
+          <div class="avatar">SM</div>
+          <div>
+            <div class="name">Sarah M.</div>
+            <div class="meta">Homeowner · Oak Park</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>&ldquo;Replaced our 20-year-old water heater with a tankless unit. Clean install, walked us through everything, and the price beat two other quotes.&rdquo;</p>
+        <div class="who">
+          <div class="avatar">DJ</div>
+          <div>
+            <div class="name">Daniel J.</div>
+            <div class="meta">Homeowner · Riverside</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote">
+        <div class="stars">★★★★★</div>
+        <p>&ldquo;We use BlueLine for our restaurant. Always responsive, always professional, and they understand that downtime costs us money.&rdquo;</p>
+        <div class="who">
+          <div class="avatar">PR</div>
+          <div>
+            <div class="name">Priya R.</div>
+            <div class="meta">Owner · Olive &amp; Vine</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA banner -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="cta-banner">
+      <div>
+        <h2>Got a plumbing emergency?</h2>
+        <p>Don&rsquo;t wait for it to get worse. We&rsquo;re standing by 24/7.</p>
+      </div>
+      <a href="tel:+15551234567" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.79 19.79 0 0 1 2 4.09 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.29 1L7 10.5a16 16 0 0 0 6.5 6.5l1.75-1.75a1 1 0 0 1 1-.29l4 1a1 1 0 0 1 .75 1z"/></svg>
+        Call (555) 123-4567
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Request a free estimate.</h2>
+      <p>Tell us a bit about the job and we&rsquo;ll get back to you within the hour during business hours.</p>
+    </div>
+    <div class="wrap">
+      <div>
+        <h3>Contact info</h3>
+        <div class="info-row">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92V21a1 1 0 0 1-1.09 1A19.79 19.79 0 0 1 2 4.09 1 1 0 0 1 3 3h4.09a1 1 0 0 1 1 .75l1 4a1 1 0 0 1-.29 1L7 10.5a16 16 0 0 0 6.5 6.5l1.75-1.75a1 1 0 0 1 1-.29l4 1a1 1 0 0 1 .75 1z"/></svg>
+          </div>
+          <div>
+            <div class="label">Phone (24/7)</div>
+            <div class="value">(555) 123-4567</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </div>
+          <div>
+            <div class="label">Email</div>
+            <div class="value">hello@blueline.example</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="label">Service area</div>
+            <div class="value">Greater metro &amp; surrounding suburbs</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div>
+            <div class="label">Hours</div>
+            <div class="value">Mon&ndash;Sat 7am&ndash;7pm · 24/7 emergencies</div>
+          </div>
+        </div>
+      </div>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="row-2">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" required placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required placeholder="(555) 123-4567" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label for="service">Service needed</label>
+          <select id="service" name="service" required>
+            <option value="">Select a service…</option>
+            <option>Leak detection &amp; repair</option>
+            <option>Drain &amp; sewer cleaning</option>
+            <option>Water heater</option>
+            <option>Fixture install / replace</option>
+            <option>Repipe / remodel</option>
+            <option>Emergency — burst pipe</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Describe the issue</label>
+          <textarea id="message" name="message" placeholder="A few details about what's going on…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Request my estimate</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site">
+  <div class="container">
+    <div class="grid">
+      <div class="about">
+        <div class="logo" style="color:#fff;margin-bottom:14px;">
+          <span class="mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c3 4 6 7 6 11a6 6 0 1 1-12 0c0-4 3-7 6-11z"/></svg>
+          </span>
+          BlueLine Plumbing
+        </div>
+        <p>Family-owned plumbing service trusted by homeowners and businesses across the metro for over 15 years.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Leak repair</a></li>
+          <li><a href="#services">Drain cleaning</a></li>
+          <li><a href="#services">Water heaters</a></li>
+          <li><a href="#services">Repiping</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#why">About us</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li><a href="mailto:hello@blueline.example">hello@blueline.example</a></li>
+          <li>License #PL-00428193</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <div>© 2026 BlueLine Plumbing. All rights reserved.</div>
+      <div><a href="#">Privacy</a> · <a href="#">Terms</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Thanks! We’ll be in touch shortly.';
+    btn.style.background = '#1bbf6a';
+    btn.style.boxShadow = 'none';
+    btn.disabled = true;
+    e.target.reset();
+    setTimeout(() => {
+      btn.textContent = 'Request my estimate';
+      btn.style.background = '';
+      btn.style.boxShadow = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // Mobile menu (toggle simple visibility)
+  document.querySelector('.burger')?.addEventListener('click', () => {
+    const ul = document.querySelector('.nav ul');
+    if (!ul) return;
+    ul.style.display = ul.style.display === 'flex' ? 'none' : 'flex';
+    ul.style.flexDirection = 'column';
+    ul.style.position = 'absolute';
+    ul.style.top = '64px';
+    ul.style.left = '0';
+    ul.style.right = '0';
+    ul.style.background = '#fff';
+    ul.style.padding = '16px 24px';
+    ul.style.borderBottom = '1px solid var(--border)';
+  });
+</script>
+
+</body>
+</html>
